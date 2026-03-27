@@ -1,0 +1,69 @@
+[
+  {
+    "name": "用户信息查询",
+    "createdAt": "2026-03-24",
+    "updatedAt": "2026-03-26",
+    "projectName": "my-java-project",
+    "collapsed": [],
+    "children": [
+      {
+        "id": "node_1",
+        "fullMethod": "com.example.controller.UserController#getUser",
+        "note": "用户查询入口",
+        "tag": "entry",
+        "mark": "none",
+        "children": [
+          {
+            "id": "node_2",
+            "fullMethod": "com.example.service.UserService#findById",
+            "note": "查用户",
+            "tag": "default",
+            "mark": "none",
+            "children": [
+              {
+                "id": "node_3",
+                "fullMethod": "com.example.cache.CacheManager#get",
+                "note": "Redis 缓存读取",
+                "tag": "cache",
+                "mark": "none",
+                "children": []
+              },
+              {
+                "id": "node_4",
+                "fullMethod": "com.example.dao.UserDao#selectById",
+                "note": "缓存miss走DB",
+                "tag": "db",
+                "mark": "important",
+                "children": [
+                  {
+                    "id": "node_5",
+                    "fullMethod": "com.example.mapper.UserMapper#selectById",
+                    "note": "MyBatis",
+                    "tag": "db",
+                    "mark": "none",
+                    "children": []
+                  },
+                  {
+                    "id": "node_1774518500745_rq5aaa",
+                    "fullMethod": "com.xiaohongshu.service.pgydataservice.service.chain.third.ThirdObjectListSearchRepository#repo",
+                    "note": "测试",
+                    "tag": "default",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "node_6",
+            "fullMethod": "com.example.converter.UserConverter#toVO",
+            "note": "DO 转 VO",
+            "tag": "default",
+            "mark": "none",
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+]

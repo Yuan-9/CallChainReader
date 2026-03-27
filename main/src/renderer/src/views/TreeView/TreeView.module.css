@@ -1,0 +1,102 @@
+/**
+ * 树状视图样式
+ *
+ * 定义树节点的布局、缩进、悬浮/选中效果等。
+ * 使用 CSS Modules 避免全局样式污染。
+ */
+
+/* 树节点行 — 基础样式 */
+.nodeRow {
+  display: flex;
+  align-items: center;
+  padding: 4px 12px;
+  cursor: pointer;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+  user-select: none;
+  min-height: 32px;
+  gap: 4px;
+}
+
+/* 悬浮效果 */
+.nodeRow:hover {
+  filter: brightness(0.97);
+}
+
+/* 选中状态 */
+.nodeRow.selected {
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
+}
+
+/* 折叠箭头 */
+.collapseArrow {
+  width: 20px;
+  flex-shrink: 0;
+  text-align: center;
+  font-size: 10px;
+  color: #9ca3af;
+  cursor: pointer;
+  line-height: 1;
+  transition: transform 0.15s ease;
+}
+
+.collapseArrow:hover {
+  color: #4b5563;
+}
+
+/* 方法短名 */
+.methodName {
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', Menlo, Monaco, monospace;
+  font-weight: 500;
+  font-size: 13px;
+  white-space: nowrap;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+/* 批注文字 */
+.noteText {
+  font-size: 12px;
+  opacity: 0.65;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* 标签徽标 */
+.tagBadge {
+  font-size: 11px;
+  padding: 0 6px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-left: auto;
+  opacity: 0.8;
+}
+
+/* 拖拽手柄 */
+.dragHandle {
+  width: 16px;
+  flex-shrink: 0;
+  text-align: center;
+  font-size: 12px;
+  color: #d1d5db;
+  cursor: grab;
+  line-height: 1;
+  user-select: none;
+  transition: color 0.15s ease;
+}
+
+.dragHandle:hover {
+  color: #6b7280;
+}
+
+.dragHandle:active {
+  cursor: grabbing;
+}
+
+/* 子节点容器 */
+.childrenContainer {
+  /* 子节点通过 paddingLeft 实现缩进，这里不额外设置 */
+}
